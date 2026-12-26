@@ -22,7 +22,7 @@ export function Header() {
         botao.current?.focus();
       }}
     >
-      <div className="container-ds flex items-center justify-between gap-3 py-3">
+      <div className="container-ds flex items-center justify-between gap-4 py-4 lg:py-5">
         <a href="#inicio" className="flex min-w-0 items-center gap-3">
           {/* LOGO DO PREVIO: CAMINHÃO ESTILIZADO */}
           <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] p-1.5">
@@ -47,8 +47,8 @@ export function Header() {
             <span className="block font-mono text-[10px] uppercase tracking-widest text-muted">Predictive Cold-Chain</span>
           </span>
         </a>
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Principal">{links}</nav>
-        <div className="flex items-center gap-2">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Principal">{links}</nav>
+        <div className="flex items-center gap-2 sm:gap-3">
           <BotaoTema />
           <a href="#simulador" className="btn btn--primary btn--sm hidden sm:inline-flex">Testar simulador</a>
           <button ref={botao} type="button" className="btn btn--secondary btn--sm lg:hidden" aria-expanded={aberto} aria-controls="menuMobile" onClick={() => setAberto(!aberto)}>

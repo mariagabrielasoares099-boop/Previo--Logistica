@@ -1,3 +1,9 @@
+const TECNOLOGIAS = [
+  ["Prophet", "Prevê quando a fila de notas trava"],
+  ["XGBoost", "Estima o risco de cada carga"],
+  ["Next.js", "React, TypeScript e API REST"],
+];
+
 export function Hero() {
   return (
     <section className="section grid-bg">
@@ -12,13 +18,8 @@ export function Hero() {
           </p>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <a href="#simulador" className="btn btn--primary">Simular risco de carga</a>
-            <a href="#hackathon" className="btn btn--secondary">Ler os bastidores</a>
+            <a href="#hackathon" className="btn btn--outline">Ler os bastidores</a>
           </div>
-          <dl className="grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-3 lg:grid-cols-1">
-            <div><dt className="stat">Prophet</dt><dd className="card__text">Prevê quando a fila de notas trava</dd></div>
-            <div><dt className="stat text-route">XGBoost</dt><dd className="card__text">Estima o risco de cada carga</dd></div>
-            <div><dt className="stat">Next.js</dt><dd className="card__text">React, TypeScript e API REST</dd></div>
-          </dl>
         </div>
 
         <div className="card min-w-0 lg:col-span-2" data-nivel="critico">
@@ -26,7 +27,8 @@ export function Hero() {
             <p className="font-semibold">Exemplo de alerta</p>
             <span className="badge">ILUSTRATIVO</span>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid content-start gap-3 sm:col-span-2">
             <div className="card card--inset">
               <p className="mb-2 flex flex-wrap justify-between gap-2 text-xs text-muted"><span>1. Retenção de NF-e no WMS</span><span className="font-mono" data-nivel="moderado"><span className="text-state">+14,5h de atraso</span></span></p>
               <div className="meter" data-nivel="moderado" aria-hidden="true"><div className="meter__fill w-[78%]"></div></div>
@@ -35,13 +37,23 @@ export function Hero() {
               <p className="mb-2 flex flex-wrap justify-between gap-2 text-xs text-muted"><span>2. Janela restante de shelf-life</span><span className="font-mono text-state">36h restantes</span></p>
               <div className="meter" aria-hidden="true"><div className="meter__fill w-[34%]"></div></div>
             </div>
-            <div className="card card--inset card--accent sm:col-span-2">
+            </div>
+            <div className="card card--inset card--accent">
               <p className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">Decisão sugerida <span className="badge badge--state">ALERTA CRÍTICO</span></p>
               <p className="text-xs leading-relaxed text-secondary">Priorizar o faturamento da carga #4092 e redirecionar a rota para o CD regional.</p>
             </div>
           </div>
         </div>
       </div>
+
+      <dl className="container-ds mt-10 grid gap-3 sm:grid-cols-3">
+        {TECNOLOGIAS.map(([nome, papel]) => (
+          <div key={nome} className="card card--compact">
+            <dt className="font-mono text-lg font-bold text-route">{nome}</dt>
+            <dd className="card__text">{papel}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
