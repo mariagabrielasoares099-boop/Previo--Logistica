@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #09090b;
+  --color-surface: #121217;
+  --color-alt: #0c0c10;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: #09090b;
+  color: #f4f4f5;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.grid-bg {
+  background-image: radial-gradient(rgba(168, 85, 247, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.glow-purple {
+  box-shadow: 0 0 40px -10px rgba(147, 51, 234, 0.35);
+}
