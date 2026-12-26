@@ -2,7 +2,8 @@
 
 **Quanto um atraso na liberação da nota fiscal custa em alimento perdido?** O Previo é um protótipo, nascido no meu primeiro hackathon, que simula o risco de perecíveis vencerem em trânsito quando o WMS atrasa.
 
-### 👉 [Abrir a demo](https://previo-logistica.vercel.app)
+- **Demo:** https://previo-logistica.vercel.app
+- **Código:** https://github.com/mariagabrielasoares099-boop/Previo--Logistica
 
 ![Tela inicial do Previo](docs/tela.jpg)
 
