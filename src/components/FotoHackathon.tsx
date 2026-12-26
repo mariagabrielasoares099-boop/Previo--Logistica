@@ -71,7 +71,7 @@ export function FotoHackathon() {
       <figcaption className="mt-3 text-xs text-muted">Hackathon • Projeto Previo</figcaption>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <input ref={input} id="foto" type="file" className="peer sr-only" accept={TIPOS.join(",")} aria-describedby="fotoStatus" onChange={(e) => escolher(e.target.files?.[0])} />
-        <label htmlFor="foto" className="btn btn--secondary btn--sm peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--accent)]">
+        <label htmlFor="foto" className="btn btn--secondary btn--sm peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--accent-text)]">
           Testar outra foto
         </label>
         {local && (
