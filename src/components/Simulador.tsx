@@ -33,7 +33,7 @@ export function Simulador() {
       <div className="container-ds">
         <div className="section-head">
           <p className="eyebrow">03. Simulador</p>
-          <p className="badge mt-3 border border-[var(--accent-border)] !bg-[var(--accent-soft)] !text-[var(--accent)]">Simulação educacional do protótipo</p>
+          <p className="badge mt-3 border border-[var(--accent-border)] !bg-[var(--accent-soft)] !text-[var(--accent-text)]">Simulação educacional do protótipo</p>
           <h2 id="simuladorTitulo" className="title">Veja o atraso virar risco.</h2>
           <p id="simAviso" className="lede">
             <strong className="text-secondary">Estimativa educacional de um protótipo.</strong> Os números vêm de uma fórmula
