@@ -193,3 +193,65 @@ section[id] { scroll-margin-top: 4.5rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .bg-reactive { display: none; }
 }
+
+/* ===== vidro fosco e profundidade ===== */
+:root {
+  --glass: rgb(24 33 48 / 0.5);
+  --glass-inset: rgb(36 48 67 / 0.42);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --glass-shine: rgb(255 255 255 / 0.14);
+  --glass-shadow: 0 2px 6px rgb(0 0 0 / 0.3), 0 28px 56px -24px rgb(0 0 0 / 0.75);
+  --orb-route: rgb(56 189 248 / 0.2);
+  --orb-accent: rgb(245 158 11 / 0.17);
+  --header-bg: rgb(11 15 20 / 0.62);
+}
+:root[data-tema="claro"] {
+  --glass: rgb(255 255 255 / 0.55);
+  --glass-inset: rgb(255 255 255 / 0.5);
+  --glass-edge: rgb(100 116 139 / 0.24);
+  --glass-shine: rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 2px 6px rgb(15 23 42 / 0.06), 0 28px 56px -28px rgb(15 23 42 / 0.35);
+  --orb-route: rgb(56 189 248 / 0.34);
+  --orb-accent: rgb(245 158 11 / 0.28);
+  --header-bg: rgb(255 255 255 / 0.65);
+}
+
+/* manchas de luz fixas: é o que o vidro desfoca */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34rem 30rem at 8% 22%, var(--orb-route), transparent 70%),
+    radial-gradient(32rem 28rem at 92% 38%, var(--orb-accent), transparent 70%),
+    radial-gradient(40rem 30rem at 45% 105%, var(--orb-route), transparent 70%);
+}
+
+@layer components {
+  .card, .pager .btn, .btn--secondary {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+  .card { border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow); transition: transform 0.25s, box-shadow 0.25s; }
+  .card--accent { border-color: var(--accent-border); }
+  .card--inset { background: var(--glass-inset); box-shadow: inset 0 1px 0 var(--glass-shine), 0 10px 24px -16px rgb(0 0 0 / 0.6); }
+  .btn--primary { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 10px 24px -10px rgb(245 158 11 / 0.6); }
+  .site-header { -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); box-shadow: 0 12px 32px -20px rgb(0 0 0 / 0.6); }
+
+  @media (hover: hover) {
+    .card:not(.card--inset):hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 var(--glass-shine), 0 34px 64px -24px rgb(0 0 0 / 0.55); }
+  }
+  /* o simulador não se mexe enquanto é usado */
+  #simulador .card:hover { transform: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card, .card--inset, .pager .btn, .btn--secondary, .site-header { background: var(--surface-1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover { transform: none !important; }
+}
