@@ -39,3 +39,10 @@ export function calcularRisco({ atrasoWms, shelfLife, horasRota, valorCarga }: E
     nivel: probabilidade >= 70 ? "critico" : probabilidade >= 40 ? "moderado" : "seguro",
   };
 }
+
+export const CENARIOS: { id: string; nome: string; entrada: EntradaRisco }[] = [
+  { id: "local", nome: "Carga Local", entrada: { atrasoWms: 4, shelfLife: 72, horasRota: 8, valorCarga: 20000 } },
+  { id: "gargalo", nome: "Gargalo WMS", entrada: { atrasoWms: 30, shelfLife: 96, horasRota: 24, valorCarga: 45000 } },
+  { id: "critica", nome: "Rota Crítica", entrada: { atrasoWms: 20, shelfLife: 96, horasRota: 64, valorCarga: 90000 } },
+  { id: "padrao", nome: "Restaurar padrão", entrada: { atrasoWms: 14, shelfLife: 72, horasRota: 28, valorCarga: 35000 } },
+];

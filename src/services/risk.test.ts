@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { POST } from "../app/api/risco/route";
 import { criarRateLimiter } from "./rate-limit";
-import { calcularRisco } from "./risk";
+import { CENARIOS, calcularRisco } from "./risk";
 
 const base = { atrasoWms: 14, shelfLife: 72, horasRota: 28, valorCarga: 35000 };
 const post = (body: string, ip: string, headers: Record<string, string> = {}) =>
@@ -21,6 +21,12 @@ describe("calcularRisco", () => {
   it("limita a probabilidade entre 4 e 99", () => {
     expect(calcularRisco({ ...base, atrasoWms: 48, shelfLife: 24, horasRota: 96 }).probabilidade).toBe(99);
     expect(calcularRisco({ ...base, atrasoWms: 1, shelfLife: 240, horasRota: 4 }).probabilidade).toBe(4);
+  });
+});
+
+describe("CENARIOS", () => {
+  it("cada atalho cai no nível que o nome promete", () => {
+    expect(CENARIOS.map((c) => calcularRisco(c.entrada).nivel)).toEqual(["seguro", "moderado", "critico", "moderado"]);
   });
 });
 

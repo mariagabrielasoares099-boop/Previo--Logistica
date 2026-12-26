@@ -1,11 +1,29 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { LINKS } from "./links";
+
 export function Header() {
+  const [aberto, setAberto] = useState(false);
+  const botao = useRef<HTMLButtonElement>(null);
+  const links = LINKS.map(([href, texto]) => (
+    <a key={href} className="nav-link" href={href} onClick={() => setAberto(false)}>{texto}</a>
+  ));
+
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-background/85 backdrop-blur-md">
-    <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="#topo" className="flex items-center gap-3 group">
-        {/* LOGO DO PREVIO: CAMINHÃO ESTILIZADO */}
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-indigo-700 p-1.5 shadow-lg shadow-purple-900/40 transition-transform group-hover:scale-105">
-          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 text-white">
+    <header
+      className="site-header"
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !aberto) return;
+        setAberto(false);
+        botao.current?.focus();
+      }}
+    >
+      <div className="container-ds flex items-center justify-between gap-3 py-3">
+        <a href="#conteudo" className="flex min-w-0 items-center gap-3">
+          {/* LOGO DO PREVIO: CAMINHÃO ESTILIZADO */}
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-indigo-700 p-1.5 shadow-lg shadow-purple-900/40">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 text-white">
             {/* Baú refrigerado do caminhão */}
             <rect x="3" y="8" width="19" height="15" rx="2.5" stroke="currentColor" strokeWidth="2.2" fill="rgba(255,255,255,0.1)"/>
             {/* Linhas de telemetria/dados dentro do baú */}
@@ -21,24 +39,22 @@ export function Header() {
             <path d="M12.5 23H23.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/>
           </svg>
         </div>
-        <div>
-          <span className="text-xl font-extrabold tracking-tight text-white">Previo<span className="text-purple-400">.ai</span></span>
-          <span className="block text-[10px] font-mono uppercase tracking-widest text-zinc-400">Predictive Cold-Chain</span>
+          <span>
+            <span className="block text-xl font-extrabold tracking-tight">Previo<span className="text-accent">.ai</span></span>
+            <span className="block font-mono text-[10px] uppercase tracking-widest text-muted">Predictive Cold-Chain</span>
+          </span>
+        </a>
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Principal">{links}</nav>
+        <div className="flex items-center gap-2">
+          <a href="#simulador" className="btn btn--primary btn--sm hidden sm:inline-flex">Testar simulador</a>
+          <button ref={botao} type="button" className="btn btn--secondary btn--sm md:hidden" aria-expanded={aberto} aria-controls="menuMobile" onClick={() => setAberto(!aberto)}>
+            Menu
+          </button>
         </div>
-      </a>
-
-      <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
-        <a href="#problema" className="hover:text-white transition-colors">O Gargalo WMS</a>
-        <a href="#arquitetura" className="hover:text-white transition-colors">Prophet + XGBoost</a>
-        <a href="#simulador" className="hover:text-white transition-colors">Simulador de Risco</a>
-        <a href="#hackathon" className="hover:text-white transition-colors">Bastidores Hackathon</a>
-        <a href="#stack" className="hover:text-white transition-colors">Stack</a>
+      </div>
+      <nav id="menuMobile" className="container-ds grid pb-3 md:hidden" aria-label="Principal (celular)" hidden={!aberto}>
+        {links}
       </nav>
-
-      <a href="#simulador" className="rounded-lg bg-purple-600 px-4 py-2 text-xs font-semibold text-white hover:bg-purple-500 transition-all shadow-md shadow-purple-900/30">
-        Testar Modelo
-      </a>
-    </div>
-  </header>
+    </header>
   );
 }

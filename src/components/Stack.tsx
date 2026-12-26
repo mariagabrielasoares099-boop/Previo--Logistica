@@ -9,20 +9,20 @@ const ITENS = [
 
 export function Stack() {
   return (
-    <section id="stack" className="border-t border-zinc-800/80 py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-14 max-w-3xl">
-          <span className="font-mono text-xs uppercase tracking-widest text-purple-400">05. Stack e competências</span>
-          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">Do protótipo em HTML a uma aplicação Next.js.</h2>
+    <section id="stack" className="section" aria-labelledby="stackTitulo">
+      <div className="container-ds">
+        <div className="section-head">
+          <p className="eyebrow">05. Stack e competências</p>
+          <h2 id="stackTitulo" className="title">Do protótipo em HTML a uma aplicação Next.js.</h2>
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ITENS.map((item) => (
-            <div key={item.titulo} className="rounded-2xl border border-zinc-800 bg-surface p-6">
-              <h3 className="mb-2 text-lg font-semibold text-white">{item.titulo}</h3>
-              <p className="text-sm leading-relaxed text-zinc-400">{item.texto}</p>
-            </div>
+            <li key={item.titulo} className="card">
+              <h3 className="card__title">{item.titulo}</h3>
+              <p className="card__text">{item.texto}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
