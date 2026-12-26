@@ -1,6 +1,6 @@
 const ITENS = [
   { titulo: "React + TypeScript", texto: "Interface em componentes tipados, com hook próprio (useRisco) para o estado do simulador." },
-  { titulo: "Next.js (App Router)", texto: "Server Components por padrão; só o simulador e a foto rodam no cliente." },
+  { titulo: "Next.js (App Router)", texto: "Server Components por padrão; no cliente, só o que é interativo." },
   { titulo: "Node.js + API REST", texto: "POST /api/risco com validação Zod, erros 400, 422 e 429 e limite de requisições." },
   { titulo: "HTML, CSS e JavaScript", texto: "Layout responsivo com Tailwind. A primeira versão foi feita em HTML e JavaScript puro." },
   { titulo: "Git e GitHub", texto: "Código versionado em repositório público, com testes da regra de cálculo e da API." },
