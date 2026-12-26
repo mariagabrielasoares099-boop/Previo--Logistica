@@ -46,7 +46,7 @@ export function FotoHackathon() {
 
   return (
     <figure className="card">
-      <div className="relative flex aspect-[2/1] w-full items-center justify-center overflow-hidden rounded-xl border border-dashed border-zinc-600">
+      <div className="relative flex aspect-[2/1] w-full items-center justify-center overflow-hidden rounded-xl border border-dashed border-[var(--border-strong)]">
         {foto ? (
           // eslint-disable-next-line @next/next/no-img-element -- pode ser um data: URL do upload local
           <img
@@ -58,13 +58,20 @@ export function FotoHackathon() {
             }}
           />
         ) : (
-          <p className="p-4 text-center text-sm text-muted">Nenhuma foto. Escolha uma abaixo.</p>
+          <div className="grid justify-items-center gap-3 p-4 text-center">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-10 w-10 text-route" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" />
+              <circle cx="7" cy="17.5" r="1.8" />
+              <circle cx="17" cy="17.5" r="1.8" />
+            </svg>
+            <p className="text-sm text-muted">Foto do hackathon indisponível. Você pode testar outra abaixo.</p>
+          </div>
         )}
       </div>
       <figcaption className="mt-3 text-xs text-muted">Hackathon • Projeto Previo</figcaption>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <input ref={input} id="foto" type="file" className="peer sr-only" accept={TIPOS.join(",")} aria-describedby="fotoStatus" onChange={(e) => escolher(e.target.files?.[0])} />
-        <label htmlFor="foto" className="btn btn--secondary btn--sm peer-focus-visible:outline-2 peer-focus-visible:outline-purple-400">
+        <label htmlFor="foto" className="btn btn--secondary btn--sm peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--accent)]">
           Testar outra foto
         </label>
         {local && (

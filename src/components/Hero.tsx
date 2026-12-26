@@ -1,32 +1,32 @@
 export function Hero() {
   return (
     <section className="section grid-bg">
-      <div className="container-ds grid items-center gap-10 lg:grid-cols-12">
-        <div className="min-w-0 space-y-6 lg:col-span-7">
+      <div className="container-ds grid items-center gap-10 lg:grid-cols-3">
+        <div className="min-w-0 space-y-6 lg:col-span-1">
           <p className="badge">Hackathon • Engenharia de Dados &amp; ML</p>
-          <h1 className="text-[2rem] font-extrabold leading-[1.15] tracking-tight sm:text-5xl">
+          <h1 className="text-[2rem] font-extrabold leading-[1.15] tracking-tight sm:text-5xl lg:text-4xl">
             Evite que alimentos vençam na estrada por atraso no <span className="text-accent">WMS legado</span>.
           </h1>
-          <p className="max-w-2xl text-muted leading-relaxed sm:text-lg">
+          <p className="max-w-2xl text-muted leading-relaxed">
             O <strong className="text-secondary">Previo</strong> é um protótipo que propõe prever, antes de a carga sair da doca, o risco de ela vencer em trânsito e quanto isso custaria.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <a href="#simulador" className="btn btn--primary">Simular risco de carga</a>
             <a href="#hackathon" className="btn btn--secondary">Ler os bastidores</a>
           </div>
-          <dl className="grid gap-4 border-t border-zinc-800 pt-6 sm:grid-cols-3">
+          <dl className="grid gap-4 border-t border-[var(--border)] pt-6 sm:grid-cols-3 lg:grid-cols-1">
             <div><dt className="stat">Prophet</dt><dd className="card__text">Prevê quando a fila de notas trava</dd></div>
-            <div><dt className="stat text-accent">XGBoost</dt><dd className="card__text">Estima o risco de cada carga</dd></div>
+            <div><dt className="stat text-route">XGBoost</dt><dd className="card__text">Estima o risco de cada carga</dd></div>
             <div><dt className="stat">Next.js</dt><dd className="card__text">React, TypeScript e API REST</dd></div>
           </dl>
         </div>
 
-        <div className="card min-w-0 lg:col-span-5" data-nivel="critico">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+        <div className="card min-w-0 lg:col-span-2" data-nivel="critico">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
             <p className="font-semibold">Exemplo de alerta</p>
             <span className="badge">ILUSTRATIVO</span>
           </div>
-          <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             <div className="card card--inset">
               <p className="mb-2 flex flex-wrap justify-between gap-2 text-xs text-muted"><span>1. Retenção de NF-e no WMS</span><span className="font-mono" data-nivel="moderado"><span className="text-state">+14,5h de atraso</span></span></p>
               <div className="meter" data-nivel="moderado" aria-hidden="true"><div className="meter__fill w-[78%]"></div></div>
@@ -35,7 +35,7 @@ export function Hero() {
               <p className="mb-2 flex flex-wrap justify-between gap-2 text-xs text-muted"><span>2. Janela restante de shelf-life</span><span className="font-mono text-state">36h restantes</span></p>
               <div className="meter" aria-hidden="true"><div className="meter__fill w-[34%]"></div></div>
             </div>
-            <div className="card card--inset card--accent">
+            <div className="card card--inset card--accent sm:col-span-2">
               <p className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">Decisão sugerida <span className="badge badge--state">ALERTA CRÍTICO</span></p>
               <p className="text-xs leading-relaxed text-secondary">Priorizar o faturamento da carga #4092 e redirecionar a rota para o CD regional.</p>
             </div>

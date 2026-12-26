@@ -1,5 +1,6 @@
 import { Arquitetura } from "@/components/Arquitetura";
 import { Bastidores } from "@/components/Bastidores";
+import { FundoReativo } from "@/components/FundoReativo";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Problema } from "@/components/Problema";
@@ -10,9 +11,10 @@ import { Stack } from "@/components/Stack";
 export default function Home() {
   return (
     <>
+      <FundoReativo />
       <a className="btn btn--primary btn--sm skip-link" href="#conteudo">Pular para o conteúdo</a>
       <Header />
-      <main id="conteudo">
+      <main id="conteudo" className="relative z-[1]">
         <Hero />
         <Problema />
         <Arquitetura />

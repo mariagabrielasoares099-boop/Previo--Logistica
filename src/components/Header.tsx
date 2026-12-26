@@ -22,19 +22,19 @@ export function Header() {
       <div className="container-ds flex items-center justify-between gap-3 py-3">
         <a href="#conteudo" className="flex min-w-0 items-center gap-3">
           {/* LOGO DO PREVIO: CAMINHÃO ESTILIZADO */}
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-indigo-700 p-1.5 shadow-lg shadow-purple-900/40">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] p-1.5">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 text-white">
             {/* Baú refrigerado do caminhão */}
             <rect x="3" y="8" width="19" height="15" rx="2.5" stroke="currentColor" strokeWidth="2.2" fill="rgba(255,255,255,0.1)"/>
             {/* Linhas de telemetria/dados dentro do baú */}
-            <path d="M7 13H15M7 17H12" stroke="#c084fc" strokeWidth="2" strokeLinecap="round"/>
+            <path d="M7 13H15M7 17H12" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round"/>
             {/* Cabine do caminhão */}
             <path d="M22 13H27.5L32 18V23H22V13Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" fill="rgba(255,255,255,0.06)"/>
             {/* Para-brisa */}
-            <path d="M24.5 15.2H27.2L29.5 17.8H24.5V15.2Z" fill="#e9d5ff"/>
+            <path d="M24.5 15.2H27.2L29.5 17.8H24.5V15.2Z" fill="#f59e0b"/>
             {/* Rodas */}
-            <circle cx="9.5" cy="25.5" r="3" fill="#09090b" stroke="currentColor" strokeWidth="2.2"/>
-            <circle cx="26.5" cy="25.5" r="3" fill="#09090b" stroke="currentColor" strokeWidth="2.2"/>
+            <circle cx="9.5" cy="25.5" r="3" fill="#0b0f14" stroke="currentColor" strokeWidth="2.2"/>
+            <circle cx="26.5" cy="25.5" r="3" fill="#0b0f14" stroke="currentColor" strokeWidth="2.2"/>
             {/* Eixo/Chassi */}
             <path d="M12.5 23H23.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/>
           </svg>
