@@ -33,6 +33,7 @@ export function Simulador() {
       <div className="container-ds">
         <div className="section-head">
           <p className="eyebrow">03. Simulador</p>
+          <p className="badge mt-3 border border-[var(--accent-border)] !bg-[var(--accent-soft)] !text-[var(--accent)]">Simulação educacional do protótipo</p>
           <h2 id="simuladorTitulo" className="title">Veja o atraso virar risco.</h2>
           <p id="simAviso" className="lede">
             <strong className="text-secondary">Estimativa educacional de um protótipo.</strong> Os números vêm de uma fórmula
@@ -48,8 +49,8 @@ export function Simulador() {
           ))}
         </div>
 
-        <div className="card grid gap-6 lg:grid-cols-2">
-          <div className="min-w-0 space-y-4">
+        <div className="card grid gap-6 lg:grid-cols-3">
+          <div className="min-w-0 space-y-4 lg:col-span-1">
             {CONTROLES.map(({ campo, rotulo, formatar, marcas }) => (
               <div key={campo}>
                 <div className="field__head">
@@ -73,7 +74,7 @@ export function Simulador() {
             ))}
           </div>
 
-          <div className="card card--inset flex min-w-0 flex-col justify-between gap-5" data-nivel={resultado.nivel}>
+          <div className="card card--inset flex min-w-0 flex-col justify-between gap-5 lg:col-span-2" data-nivel={resultado.nivel}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-xs uppercase tracking-wider text-muted">Estimativa</p>
               <p role="status" className="badge badge--state">{nivel.selo}</p>

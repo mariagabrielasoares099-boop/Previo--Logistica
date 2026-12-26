@@ -66,7 +66,9 @@ curl -X POST http://localhost:3000/api/risco \
 
 ## Design e acessibilidade
 
-- Tokens em `:root` (superfícies, bordas, texto, sombras e estados seguro, moderado e crítico) em [`globals.css`](src/app/globals.css).
+- Paleta de logística em tokens `:root` ([`globals.css`](src/app/globals.css)): base grafite e ardósia, azul-aço para rota e telemetria, âmbar para ações e alertas; verde e vermelho só indicam risco.
+- Regra 1/3 no Hero e no Simulador: controle em um terço, visualização em dois.
+- Brilho de fundo que acompanha o ponteiro, desligado com `prefers-reduced-motion`.
 - Menu no celular, foco visível, link para pular ao conteúdo e respeito a `prefers-reduced-motion`.
 - Layout conferido em 360, 768 e 1440 px.
 

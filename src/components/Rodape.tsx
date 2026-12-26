@@ -2,7 +2,7 @@ import { LINKS } from "./links";
 
 export function Rodape() {
   return (
-    <footer className="py-10">
+    <footer className="relative z-[1] py-10">
     <div className="container-ds grid gap-8 text-sm sm:grid-cols-3">
       <div>
         <p className="font-bold">Previo<span className="text-accent">.ai</span></p>

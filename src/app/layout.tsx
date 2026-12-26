@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth" className={`${inter.variable} ${mono.variable} scroll-smooth antialiased`}>
-      <body className="selection:bg-purple-600 selection:text-white">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

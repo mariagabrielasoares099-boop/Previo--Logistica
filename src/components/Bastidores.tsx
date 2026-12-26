@@ -1,5 +1,29 @@
 import { FotoHackathon } from "./FotoHackathon";
 
+const PERRENGUES = [
+  {
+    tag: "Erro 429",
+    titulo: "Rate limit sob estresse",
+    gargalo: "Requisições simultâneas e testes intensivos bateram no teto por minuto do Base44.",
+    decisao: "Otimizar as chamadas do frontend: guardar estado, usar cache local e cortar repetições.",
+    aprendizado: "Velocidade de protótipo não substitui eficiência na comunicação com o backend.",
+  },
+  {
+    tag: "@base44/sdk",
+    titulo: "Acoplamento com o SDK",
+    gargalo: "Consultas mais complexas esbarraram no SDK proprietário e nos limites de paginação.",
+    decisao: "Nesta versão, a regra de cálculo ficou isolada em um serviço, sem depender da plataforma.",
+    aprendizado: "Separar a regra de negócio da plataforma é o que deixa o produto crescer.",
+  },
+  {
+    tag: "Cache de deploy",
+    titulo: "A versão nova não aparecia",
+    gargalo: "Sem controle fino do cache da CDN na reta final.",
+    decisao: "Republicar o build inteiro para invalidar o cache.",
+    aprendizado: "Testar a publicação cedo, não só o código.",
+  },
+];
+
 export function Bastidores() {
   return (
     <section id="hackathon" className="section section--alt" aria-labelledby="hackathonTitulo">
@@ -11,24 +35,17 @@ export function Bastidores() {
         </div>
 
         <ol className="grid gap-4 md:grid-cols-3">
-            <li className="card">
-              <span className="badge mb-3" data-nivel="critico">Erro 429</span>
-              <h3 className="card__title">O rate limit apareceu sob estresse</h3>
-              <p className="card__text">Várias requisições simultâneas e testes intensivos na mesma rede, antes da avaliação, bateram no teto por minuto do Base44.</p>
-              <p className="mt-3 text-sm text-secondary"><strong className="text-accent">Aprendi:</strong> Cache local, estado no frontend e nada de requisição redundante.</p>
+          {PERRENGUES.map((p) => (
+            <li key={p.tag} className="card">
+              <span className="badge mb-3">{p.tag}</span>
+              <h3 className="card__title">{p.titulo}</h3>
+              <dl className="steps">
+                <div><dt>Gargalo</dt><dd>{p.gargalo}</dd></div>
+                <div><dt>↓ Decisão</dt><dd>{p.decisao}</dd></div>
+                <div><dt>↓ Aprendizado</dt><dd>{p.aprendizado}</dd></div>
+              </dl>
             </li>
-            <li className="card">
-              <span className="badge mb-3" data-nivel="critico">@base44/sdk</span>
-              <h3 className="card__title">Acoplamento com o SDK proprietário</h3>
-              <p className="card__text">Consultas mais complexas esbarraram no <code>@base44/sdk</code> e nos limites de paginação.</p>
-              <p className="mt-3 text-sm text-secondary"><strong className="text-accent">Aprendi:</strong> Isolar a regra de negócio da camada de dados antes de precisar escalar.</p>
-            </li>
-            <li className="card">
-              <span className="badge mb-3" data-nivel="critico">Cache de deploy</span>
-              <h3 className="card__title">A versão nova não aparecia</h3>
-              <p className="card__text">Sem controle fino do cache da CDN, foi preciso republicar o build inteiro para invalidá-lo.</p>
-              <p className="mt-3 text-sm text-secondary"><strong className="text-accent">Aprendi:</strong> Testar a publicação cedo, não só o código.</p>
-            </li>
+          ))}
         </ol>
 
         <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
